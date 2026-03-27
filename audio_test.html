@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TEST DE AUDIO - ALEJANDRO SIBAJA</title>
+    <style>
+        body { background: #060612; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; text-align: center; }
+        .btn { padding: 30px 60px; background: #10B981; border: none; border-radius: 20px; color: white; font-weight: 900; font-size: 24px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>PRUEBA DE AUDIO PANINIFC</h1>
+        <p>Si pulsas este boton y no suena nada, tu navegador bloquea la musica externa.</p>
+        <button class="btn" onclick="testAudio()">PROBAR SONIDO</button>
+        <div id="status" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function testAudio() {
+            const status = document.getElementById('status');
+            status.innerText = "Cargando audio...";
+            
+            const audio = new Audio('https://assets.mixkit.co/music/preview/mixkit-sports-energy-and-claps-72.mp3');
+            audio.play().then(() => {
+                status.innerText = "¡SONANDO! El problema es el cache de tu navegador.";
+                status.style.color = "#10B981";
+            }).catch(e => {
+                status.innerText = "ERROR: El navegador bloqueó el audio o el link falló. " + e.message;
+                status.style.color = "red";
+            });
+        }
+    </script>
+</body>
+</html>

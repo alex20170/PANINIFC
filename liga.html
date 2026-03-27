@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liga Profesional 38 - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white font-inter flex h-screen overflow-hidden">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto relative bg-[#060612] scrollbar-hide">
+        
+        <header class="flex md:hidden items-center justify-between p-4 border-b border-gray-800 bg-[#11111a] z-20">
+            <div class="text-xl font-900 flex items-center gap-2"><ion-icon name="trophy" class="text-[#FBBF24]"></ion-icon> Liga 38</div>
+        </header>
+
+        <div class="p-4 md:p-10 max-w-6xl mx-auto w-full pb-32">
+            
+            <div id="no-season" class="hidden glass-premium rounded-3xl p-12 text-center border border-white/10 shadow-[0_0_50px_rgba(59,130,246,0.15)] mb-10">
+                <div class="w-24 h-24 bg-gradient-premium rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl animate-pulse">
+                    <ion-icon name="trophy" class="text-5xl text-white"></ion-icon>
+                </div>
+                <h2 class="text-4xl font-900 tracking-tighter mb-2 uppercase">MODO <span class="text-[#3B82F6]">TEMPORADA</span></h2>
+                <p class="text-gray-400 font-600 mb-8 max-w-md mx-auto">Comienza tu camino hacia la gloria. 38 jornadas contra los mejores equipos del mundo.</p>
+                <button onclick="iniciarTemporada()" class="px-10 py-4 bg-gradient-premium rounded-2xl font-900 shadow-lg hover:scale-105 transition-all text-sm tracking-widest uppercase">EMPEZAR LIGA PROFESIONAL</button>
+            </div>
+
+            <div id="season-active" class="hidden">
+                 <!-- Next Match VS Card -->
+                 <div class="mb-10 relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] rounded-3xl blur opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                    <div class="relative glass-premium rounded-3xl p-8 border border-white/5 flex flex-col md:flex-row items-center justify-around gap-8">
+                        <div class="text-center group-hover:scale-110 transition-transform duration-500">
+                             <img id="my-shield" src="img/logos/escudo_temp.png" class="w-24 h-24 md:w-32 md:h-32 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] mb-4 mx-auto object-contain">
+                             <div class="text-lg font-900 text-white" id="my-name">MI EQUIPO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-xs font-900 text-gray-500 uppercase tracking-[0.3em] mb-4">JORNADA <span id="jornada-num" class="text-white">1</span> / 38</div>
+                            <div class="text-6xl font-900 text-white flex items-center gap-4">VS</div>
+                            <button id="btn-play-trigger" onclick="abrirSimulacion()" class="mt-6 px-8 py-3 bg-gradient-premium rounded-xl font-900 shadow-xl hover:scale-110 active:scale-95 transition-all text-[10px] tracking-widest uppercase">¡JUGAR PARTIDO!</button>
+                        </div>
+                        <div class="text-center group-hover:scale-110 transition-transform duration-500">
+                             <img id="rival-shield" src="img/logos/madrid.png" class="w-24 h-24 md:w-32 md:h-32 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] mb-4 mx-auto object-contain">
+                             <div class="text-lg font-900 text-white" id="rival-name">OPONENTE</div>
+                        </div>
+                    </div>
+                 </div>
+
+                 <!-- Navigation Tabs -->
+                 <div class="flex gap-2 mb-6 bg-black/40 p-1 rounded-2xl w-fit mx-auto border border-white/5">
+                    <button id="tab-clasif" class="px-6 py-2 rounded-xl font-900 text-xs tracking-widest uppercase bg-[#3B82F6] text-white transition-all shadow-lg" onclick="switchTab('clasif')">Clasificación</button>
+                    <button id="tab-cale" class="px-6 py-2 rounded-xl font-900 text-xs tracking-widest uppercase text-gray-500 hover:text-white transition-all" onclick="switchTab('cale')">Próximos Partidos</button>
+                 </div>
+
+                 <!-- Standings Table -->
+                 <div id="view-clasif" class="bg-[#11111a]/80 border border-white/5 rounded-3xl p-6 backdrop-blur-md shadow-2xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] text-gray-500 font-900 tracking-widest uppercase border-b border-white/5">
+                                    <th class="py-4 px-4 w-12 text-center">#</th>
+                                    <th class="py-4 px-4">Equipo</th>
+                                    <th class="py-4 px-4 text-center">PJ</th>
+                                    <th class="py-4 px-4 text-center">PG</th>
+                                    <th class="py-4 px-4 text-center">PE</th>
+                                    <th class="py-4 px-4 text-center">PP</th>
+                                    <th class="py-4 px-4 text-center">GD</th>
+                                    <th class="py-4 px-4 text-center text-[#3B82F6]">PTS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clasif-body" class="text-sm font-600">
+                                <!-- Loads via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                 </div>
+
+                 <div id="view-cale" class="hidden space-y-4">
+                    <!-- Loads via JS -->
+                 </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Match Modal (Simulator) -->
+    <div id="modal-match" class="fixed inset-0 bg-black/98 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-3xl">
+        <div class="bg-dark border border-white/10 rounded-[40px] w-full max-w-4xl h-[85vh] flex flex-col relative overflow-hidden shadow-2xl">
+            
+            <div class="p-6 border-b border-white/5 flex justify-between items-center z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center animate-pulse">
+                        <ion-icon name="videocam" class="text-xl text-white"></ion-icon>
+                    </div>
+                    <h2 class="text-xl font-900 tracking-tighter uppercase">Partido en Directo</h2>
+                </div>
+                <button id="btn-cerrar-match" onclick="cerrarSimulacion()" class="hidden bg-white/10 text-white px-6 py-2 rounded-full font-900 text-xs uppercase tracking-widest">Regresar</button>
+            </div>
+
+            <div class="flex-1 flex flex-col relative">
+                <!-- Scoreboard -->
+                <div class="p-8 flex justify-between items-center relative z-10">
+                    <div class="text-center w-5/12">
+                        <img id="m-home-shield" class="w-20 h-20 mx-auto mb-2 object-contain drop-shadow-xl">
+                        <div class="text-sm font-900" id="match-home-name">LOCAL</div>
+                        <div class="text-6xl font-900 mt-2" id="score-home">0</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-[10px] font-900 text-yellow-500 bg-black/60 px-3 py-1 rounded-full border border-yellow-500/30 mb-2" id="match-time">00'</div>
+                        <div class="text-xl font-900 text-gray-700 font-mono">VS</div>
+                    </div>
+                    <div class="text-center w-5/12">
+                        <img id="m-away-shield" class="w-20 h-20 mx-auto mb-2 object-contain drop-shadow-xl">
+                        <div class="text-sm font-900" id="match-away-name">VISITANTE</div>
+                        <div class="text-6xl font-900 mt-2" id="score-away">0</div>
+                    </div>
+                </div>
+
+                <!-- 2D Canvas for visualization -->
+                <div class="h-40 bg-green-900 relative border-y border-white/5">
+                     <canvas id="match-canvas" class="w-full h-full"></canvas>
+                </div>
+
+                <!-- Commentary Feed -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4" id="match-events">
+                     <div class="text-center py-10">
+                         <button id="btn-start-sim" class="px-12 py-5 bg-gradient-premium rounded-2xl font-900 text-xl shadow-lg hover:scale-105 active:scale-95 transition-all tracking-widest uppercase" onclick="arrancarPartido()">¡Comenzar!</button>
+                     </div>
+                </div>
+
+                <div id="match-summary" class="hidden p-6 bg-black/40 border-t border-white/5 flex items-center justify-between shrink-0">
+                    <div class="flex gap-8">
+                        <div>
+                            <div class="text-[10px] font-900 text-gray-500 uppercase tracking-widest">EXP</div>
+                            <div class="text-xl font-900 text-white" id="reward-xp">+50</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-900 text-gray-500 uppercase tracking-widest">MONEDAS</div>
+                            <div class="text-xl font-900 text-yellow-500" id="reward-coins">+500</div>
+                        </div>
+                    </div>
+                    <div class="text-lg font-900 text-[#3B82F6]" id="reward-points">+3 Puntos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Nav (High Fidelity) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around items-center p-2 pb-safe z-30">
+        <a href="dashboard.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Álbum</span>
+        </a>
+        <a href="sobres.html" class="btn-mobile-fab" data-page="sobres">
+            <ion-icon name="cube" class="text-3xl"></ion-icon>
+        </a>
+        <a href="mercado.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Mercado</span>
+        </a>
+        <a href="liga.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="liga">
+            <ion-icon name="trophy" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Liga</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=4.2"></script>
+    <script src="js/auth.js?v=4.2"></script>
+    <script src="js/toast.js?v=4.2"></script>
+    <script src="js/cartas.js?v=4.2"></script>
+    <script src="js/liga.js?v=4.2"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            initLiga();
+
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]');
+                } else if(el.classList.contains('nav-mobile-item')) {
+                    el.classList.add('active');
+                    el.classList.add('text-[#10B981]');
+                }
+            });
+        });
+
+        async function initLiga() {
+            try {
+                const res = await api.fetch('/temporada.php?action=status');
+                if (!res.temporada) {
+                    document.getElementById('no-season').classList.remove('hidden');
+                    document.getElementById('season-active').classList.add('hidden');
+                } else {
+                    document.getElementById('no-season').classList.add('hidden');
+                    document.getElementById('season-active').classList.remove('hidden');
+                    renderLeague(res);
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        async function iniciarTemporada() {
+            try {
+                await api.fetch('/temporada.php', { method: 'POST', body: JSON.stringify({ action: 'iniciar' }) });
+                loadLeagueStatus();
+            } catch(e) { alert("Error al iniciar temporada"); }
+        }
+
+        function renderLeague(data) {
+            document.getElementById('jornada-num').innerText = data.temporada.jornada_actual;
+            nextMatch = data.proximo_partido;
+            
+            if (nextMatch) {
+                const isLocal = nextMatch.local_user_id !== null;
+                document.getElementById('my-name').innerText = isLocal ? nextMatch.local_name : nextMatch.visitante_name;
+                document.getElementById('my-shield').src = isLocal ? (nextMatch.local_shield || 'img/logos/escudo_temp.png') : (nextMatch.visitante_shield || 'img/logos/escudo_temp.png');
+                document.getElementById('rival-name').innerText = !isLocal ? nextMatch.local_name : nextMatch.visitante_name;
+                document.getElementById('rival-shield').src = !isLocal ? (nextMatch.local_shield || 'img/logos/escudo_temp.png') : (nextMatch.visitante_shield || 'img/logos/escudo_temp.png');
+            }
+
+            const body = document.getElementById('clasif-body');
+            body.innerHTML = '';
+            data.clasificacion.forEach((e, i) => {
+                const isMe = e.user_id !== null;
+                let rankColor = 'text-gray-500';
+                if (i < 4) rankColor = 'text-[#10B981]'; // Champions
+                else if (i < 6) rankColor = 'text-[#3B82F6]'; // Europa
+                else if (i > 16) rankColor = 'text-[#EF4444]'; // Relegation
+
+                body.innerHTML += `
+                    <tr class="${isMe ? 'bg-[#3B82F6]/10 border-l-4 border-[#3B82F6]' : 'border-b border-white/5'} hover:bg-white/5 transition-all">
+                        <td class="py-4 px-4 text-center font-900 ${rankColor}">${i+1}</td>
+                        <td class="py-4 px-4 flex items-center gap-3">
+                            <img src="${e.escudo_url || 'img/logos/escudo_temp.png'}" class="w-8 h-8 object-contain">
+                            <span class="${isMe ? 'text-[#3B82F6] font-900' : 'text-white'}">${e.nombre_personalizado}</span>
+                        </td>
+                        <td class="py-4 px-4 text-center font-600">${e.pj}</td>
+                        <td class="py-4 px-4 text-center text-green-500">${e.pg}</td>
+                        <td class="py-4 px-4 text-center text-gray-500">${e.pe}</td>
+                        <td class="py-4 px-4 text-center text-red-500">${e.pp}</td>
+                        <td class="py-4 px-4 text-center text-gray-400">${e.gf - e.gc}</td>
+                        <td class="py-4 px-4 text-center text-[#3B82F6] font-900 text-xl">${e.puntos}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function switchTab(view) {
+            document.getElementById('view-clasif').classList.toggle('hidden', view === 'cale');
+            document.getElementById('view-cale').classList.toggle('hidden', view === 'clasif');
+            document.getElementById('tab-clasif').classList.toggle('bg-[#3B82F6]', view === 'clasif');
+            document.getElementById('tab-clasif').classList.toggle('text-white', view === 'clasif');
+            document.getElementById('tab-cale').classList.toggle('bg-[#3B82F6]', view === 'cale');
+            document.getElementById('tab-cale').classList.toggle('text-white', view === 'cale');
+            
+            if (view === 'cale') loadFullCalendar();
+        }
+
+        async function loadFullCalendar() {
+            // Implementation for full fixture viewer
+        }
+
+        function abrirSimulacion() {
+            if(!nextMatch) return;
+            document.getElementById('modal-match').classList.remove('hidden');
+            document.getElementById('match-home-name').innerText = nextMatch.local_name;
+            document.getElementById('m-home-shield').src = nextMatch.local_shield || 'img/logos/escudo_temp.png';
+            document.getElementById('match-away-name').innerText = nextMatch.visitante_name;
+            document.getElementById('m-away-shield').src = nextMatch.visitante_shield || 'img/logos/escudo_temp.png';
+            
+            engine = new MatchEngine('match-canvas', 'match-events');
+            engine.draw();
+        }
+
+        async function arrancarPartido() {
+            document.getElementById('btn-start-sim').classList.add('hidden');
+            try {
+                // Call result generator
+                const apiRes = await api.fetch('/partidos.php', { method: 'POST' });
+                const r = apiRes.resultado;
+                
+                engine.start();
+                let min = 0; let gl = 0; let gv = 0;
+                const eventsBox = document.getElementById('match-events');
+                eventsBox.innerHTML = '';
+
+                const timer = setInterval(() => {
+                    min += 1;
+                    if(min > 90) min = 90;
+                    document.getElementById('match-time').innerText = min + "'";
+
+                    const goals = r.eventos.filter(e => e.minuto <= min && !e.done);
+                    goals.forEach(g => {
+                        g.done = true;
+                        if(g.equipo === 'local') { gl++; document.getElementById('score-home').innerText = gl; }
+                        else { gv++; document.getElementById('score-away').innerText = gv; }
+                        engine.triggerGoal(g.equipo, g.jugador);
+                    });
+
+                    if(min >= 90) {
+                        clearInterval(timer);
+                        engine.stop();
+                        registrarFinTemporada(gl, gv, r.premios);
+                    }
+                }, 400);
+
+            } catch(e) { alert(e.message); document.getElementById('btn-start-sim').classList.remove('hidden'); }
+        }
+
+        async function registrarFinTemporada(gl, gv, premios) {
+            try {
+                await api.fetch('/temporada.php', {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'registrar_resultado', partido_id: nextMatch.id, goles_local: gl, goles_visitante: gv })
+                });
+                document.getElementById('reward-xp').innerText = '+' + premios.xp;
+                document.getElementById('reward-coins').innerText = '+' + premios.monedas;
+                document.getElementById('reward-points').innerText = (gl > gv ? '+3' : (gl == gv ? '+1' : '+0')) + ' Pts';
+                document.getElementById('match-summary').classList.remove('hidden');
+                document.getElementById('btn-cerrar-match').classList.remove('hidden');
+            } catch(e) { alert("Error al guardar liga"); }
+        }
+
+        function cerrarSimulacion() {
+            document.getElementById('modal-match').classList.add('hidden');
+            location.reload();
+        }
+    </script>
+    <script src="js/global.js?v=4"></script>
+</body>
+</html>

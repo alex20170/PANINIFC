@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="bg-[#060612] text-white font-inter flex min-h-screen">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-10 relative overflow-y-auto">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-900 mb-8 tracking-tighter">CONFIGURACIÓN DE <span class="text-gradient">PERFIL</span></h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Profile Card -->
+                <div class="md:col-span-1 glass-premium rounded-3xl p-8 flex flex-col items-center text-center h-fit group">
+                    <div class="relative cursor-pointer" onclick="document.getElementById('avatar-upload').click()">
+                        <img id="profile-preview-avatar" src="https://ui-avatars.com/api/?name=U&background=random" class="w-32 h-32 rounded-full border-4 border-[#3B82F6]/30 mb-4 shadow-2xl transition-transform group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <ion-icon name="camera" class="text-3xl text-white"></ion-icon>
+                        </div>
+                    </div>
+                    <input type="file" id="avatar-upload" class="hidden" accept="image/*">
+                    <h2 id="profile-preview-name" class="text-2xl font-900 mb-2">Usuario</h2>
+                    <p id="profile-preview-team" class="text-sm font-600 text-gray-500 uppercase tracking-widest">Nombre del Equipo</p>
+                    <div id="profile-team-color-box" class="w-full h-2 rounded-full mt-4 bg-[#3B82F6]"></div>
+                    <p class="text-[10px] text-gray-400 mt-4 uppercase tracking-tighter">Toca la foto para cambiarla desde tu galería</p>
+                </div>
+
+                <!-- Form -->
+                <div class="md:col-span-2 glass-premium rounded-3xl p-8">
+                    <form id="profile-form" class="space-y-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-900 text-gray-500 uppercase tracking-widest">Nombre de Entrenador</label>
+                            <input type="text" id="input-username" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#3B82F6] outline-none transition-all font-900" placeholder="Tu nombre...">
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="text-xs font-900 text-gray-500 uppercase tracking-widest">Nombre de tu Equipo</label>
+                            <input type="text" id="input-team-name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#3B82F6] outline-none transition-all font-900" placeholder="Nombre del club...">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-900 text-gray-500 uppercase tracking-widest">Color Principal del Club</label>
+                            <input type="color" id="input-team-color" class="w-full h-12 bg-white/5 border border-white/10 rounded-xl p-1 cursor-pointer outline-none transition-all">
+                        </div>
+
+                        <div class="space-y-2 hidden">
+                            <label class="text-xs font-900 text-gray-500 uppercase tracking-widest">URL de Avatar (Opcional)</label>
+                            <input type="text" id="input-avatar-url" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#3B82F6] outline-none transition-all font-900">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-900 text-gray-500 uppercase tracking-widest">Equipo Favorito</label>
+                            <select id="input-fav-team" class="w-full bg-[#11111a] border border-white/10 rounded-xl px-4 py-3 text-white focus:border-[#3B82F6] outline-none transition-all font-900">
+                                <option value="">Ninguno</option>
+                                <!-- Se llena dinámicamente -->
+                            </select>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="submit" class="w-full bg-gradient-premium text-white font-900 py-4 rounded-2xl shadow-xl hover:shadow-[#3B82F6]/40 transition-all uppercase tracking-widest">GUARDAR CAMBIOS</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around p-2 pb-safe z-30">
+        <a href="dashboard.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Cartas</span>
+        </a>
+        <a href="sobres.html" class="flex flex-col items-center bg-gradient-premium text-white w-14 h-14 rounded-full justify-center shadow-[0_4px_15px_rgba(59,130,246,0.5)] -mt-6 border-4 border-[#060612]" data-page="sobres">
+            <ion-icon name="cube" class="text-2xl drop-shadow-md"></ion-icon>
+        </a>
+        <a href="equipo.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="equipo">
+            <ion-icon name="shirt" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Equipo</span>
+        </a>
+        <a href="mercado.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Mercado</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=3"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]', 'shadow-[inset_2px_0_0_#3B82F6]');
+                    el.classList.remove('text-gray-400', 'hover:bg-white/5');
+                } else {
+                    el.classList.add('text-[#3B82F6]');
+                    el.classList.remove('text-gray-400');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const user = await api.fetch('/auth.php?action=me');
+                
+                // Fetch team info
+                const teamRes = await api.fetch('/equipo.php?action=get_team_info');
+                
+                document.getElementById('input-username').value = user.username;
+                document.getElementById('profile-preview-name').textContent = user.username;
+                
+                if (teamRes.success && teamRes.team) {
+                    document.getElementById('input-team-name').value = teamRes.team.nombre_equipo || '';
+                    document.getElementById('profile-preview-team').textContent = teamRes.team.nombre_equipo || 'Sin Equipo';
+                    document.getElementById('input-team-color').value = teamRes.team.color_principal || '#3B82F6';
+                    document.getElementById('profile-team-color-box').style.backgroundColor = teamRes.team.color_principal || '#3B82F6';
+                }
+
+                document.getElementById('input-profile-bg').value = user.profile_bg_url || '';
+                
+                // Cargar equipos para el select
+                const equiposRes = await api.fetch('/equipo.php?action=get_all_equipos');
+                if (equiposRes.success) {
+                    const select = document.getElementById('input-fav-team');
+                    equiposRes.data.forEach(eq => {
+                        const opt = document.createElement('option');
+                        opt.value = eq.id;
+                        opt.textContent = eq.nombre;
+                        if (user.fav_team_id == eq.id) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                }
+
+                const avatar = `https://ui-avatars.com/api/?name=${user.username}&background=random&color=fff&bold=true`;
+                document.getElementById('profile-preview-avatar').src = avatar;
+
+                // Sync preview
+                document.getElementById('input-username').addEventListener('input', e => {
+                    document.getElementById('profile-preview-name').textContent = e.target.value;
+                });
+                document.getElementById('input-team-name').addEventListener('input', e => {
+                    document.getElementById('profile-preview-team').textContent = e.target.value;
+                });
+                document.getElementById('input-team-color').addEventListener('input', e => {
+                    document.getElementById('profile-team-color-box').style.backgroundColor = e.target.value;
+                });
+
+                // Avatar Upload Handler
+                document.getElementById('avatar-upload').addEventListener('change', async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    const formData = new FormData();
+                    formData.append('avatar', file);
+
+                    try {
+                        const loadingToast = window.showToast ? window.showToast('Subiendo imagen...', 'info') : null;
+                        const res = await fetch('api/upload_avatar.php', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + localStorage.getItem('paninifc_token') },
+                            body: formData
+                        });
+                        const result = await res.json();
+                        
+                        if (result.success) {
+                            document.getElementById('profile-preview-avatar').src = result.avatar_url;
+                            document.getElementById('input-avatar-url').value = result.avatar_url;
+                            if (window.showToast) window.showToast('¡Avatar actualizado!', 'success');
+                        } else {
+                            alert(result.error || 'Error al subir');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('Error de conexión al subir imagen');
+                    }
+                });
+
+                document.getElementById('profile-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const data = {
+                        username: document.getElementById('input-username').value,
+                        team_name: document.getElementById('input-team-name').value,
+                        team_color: document.getElementById('input-team-color').value,
+                        profile_bg_url: document.getElementById('input-profile-bg') ? document.getElementById('input-profile-bg').value : '',
+                        fav_team_id: document.getElementById('input-fav-team').value,
+                        avatar_url: document.getElementById('input-avatar-url').value
+                    };
+
+                    try {
+                        const res = await api.fetch('/auth.php?action=update_profile', {
+                            method: 'POST',
+                            body: JSON.stringify(data)
+                        });
+                        if (res.success) {
+                            if (window.showToast) window.showToast('¡Perfil y Equipo actualizados!', 'success');
+                            setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                        }
+                    } catch (err) {
+                        alert('Error al actualizar: ' + err.message);
+                    }
+                });
+
+            } catch (err) { console.error(err); }
+        });
+    </script>
+</body>
+</html>

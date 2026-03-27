@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneos Relámpago - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#060612',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bracket-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem 0;
+            overflow-x: auto;
+        }
+        .bracket-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            gap: 2rem;
+            min-width: 200px;
+        }
+        .match-card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.75rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .match-card.winner { border-color: #10B981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+        .match-card.active { border-color: #3B82F6; animation: pulse-blue 2s infinite; }
+        
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .line-connector {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #10B981, #3B82F6, #8B5CF6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .slot-pulsate {
+            animation: pulsate 1.5s ease-in-out infinite;
+        }
+        @keyframes pulsate {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-inter flex h-screen overflow-hidden">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto relative bg-[#060612]">
+        <header class="p-4 md:p-8 flex justify-between items-center border-b border-gray-800 bg-[#11111a]/50 backdrop-blur-md sticky top-0 z-30">
+            <div class="flex items-center gap-4">
+                <a href="dashboard.html" class="md:hidden text-gray-400 text-2xl"><ion-icon name="arrow-back"></ion-icon></a>
+                <div>
+                    <h1 id="tournament-title" class="text-xl md:text-3xl font-900 text-gradient">Cargando Torneo...</h1>
+                    <p id="tournament-subtitle" class="text-gray-400 text-[10px] md:text-sm font-600 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span> Sincronizando...
+                    </p>
+                </div>
+            </div>
+            <div id="countdown-container" class="bg-white/5 px-4 py-2 rounded-xl border border-white/10 text-center">
+                <div class="text-[10px] text-gray-400 uppercase font-900 tracking-widest">Inicia en</div>
+                <div id="countdown-timer" class="text-xl font-900 text-[#10B981]">00:00:00</div>
+            </div>
+        </header>
+
+        <div class="p-6 md:p-10 max-w-6xl mx-auto w-full relative z-10">
+            
+            <!-- Torneo Esperando: Lista de Participantes -->
+            <section id="waiting-section" class="mb-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="participants-grid">
+                    <!-- 8 Slots will be generated here -->
+                </div>
+                
+                <div class="mt-10 flex flex-col items-center gap-6">
+                    <div id="prize-info" class="bg-[#11111a] border border-gray-800 rounded-2xl p-6 w-full max-w-2xl text-center">
+                        <h3 class="text-xl font-900 mb-4 tracking-tight">Premios del Torneo</h3>
+                        <div class="flex justify-around gap-4">
+                            <div class="flex-1 bg-gradient-to-b from-[#ffd700]/10 to-transparent p-4 rounded-xl border border-[#ffd700]/20">
+                                <div class="text-[#ffd700] text-2xl mb-1">🥇</div>
+                                <div class="font-900">1º Puesto</div>
+                                <div class="text-sm text-gray-400">Sobre Premium + 500 Monedas</div>
+                            </div>
+                            <div class="flex-1 bg-gradient-to-b from-gray-400/10 to-transparent p-4 rounded-xl border border-gray-400/20">
+                                <div class="text-gray-400 text-2xl mb-1">🥈</div>
+                                <div class="font-900">2º Puesto</div>
+                                <div class="text-sm text-gray-400">200 Monedas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="join-btn" onclick="joinTournament()" class="hidden px-10 py-5 rounded-2xl bg-gradient-premium font-900 text-2xl shadow-[0_0_30px_rgba(59,130,246,0.5)] hover:scale-105 transition-transform active:scale-95 disabled:opacity-50 disabled:scale-100">
+                        ⚡ UNIRME AL TORNEO
+                    </button>
+                    <div id="already-joined" class="hidden text-[#10B981] font-900 text-xl flex items-center gap-2">
+                        <ion-icon name="checkmark-circle"></ion-icon> ¡Estás inscrito! Esperando rivales...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Torneo en Curso: Bracket Visual -->
+            <section id="bracket-section" class="hidden mb-12">
+                <h2 class="text-center text-3xl font-900 mb-10 text-gradient">CUADRO ELIMINATORIO</h2>
+                
+                <div class="bracket-container" id="bracket-render">
+                    <!-- Bracket columns will be generated via JS -->
+                </div>
+            </section>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Próximos Torneos -->
+                <section>
+                    <h2 class="text-xl font-900 mb-4 flex items-center gap-2">
+                        <ion-icon name="calendar" class="text-[#3B82F6]"></ion-icon> Próximas Citas
+                    </h2>
+                    <div class="bg-[#11111a] border border-gray-800 rounded-2xl overflow-hidden" id="upcoming-list">
+                        <!-- List generated via JS -->
+                    </div>
+                </section>
+
+                <!-- Hall of Fame -->
+                <section>
+                    <h2 class="text-xl font-900 mb-4 flex items-center gap-2">
+                        <ion-icon name="ribbon" class="text-[#FBBF24]"></ion-icon> Hall of Fame
+                    </h2>
+                    <div class="bg-[#11111a] border border-gray-800 rounded-2xl overflow-hidden" id="hall-of-fame">
+                        <!-- List generated via JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Match Simulation Modal -->
+    <div id="modal-simulacion" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 hidden backdrop-blur-sm">
+        <div class="glass-premium rounded-3xl w-full max-w-4xl relative overflow-hidden flex flex-col items-center p-6 md:p-10 border-t-4 border-t-[#3B82F6]">
+            <button onclick="cerrarSimulacion()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors text-3xl">
+                <ion-icon name="close-circle"></ion-icon>
+            </button>
+
+            <!-- Scoreboard -->
+            <div class="flex items-center justify-between w-full mb-8 z-10 px-4 md:px-12">
+                <div class="flex flex-col items-center gap-2 group w-1/3">
+                    <div class="w-16 h-16 md:w-24 md:h-24 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-[#3B82F6]/50 transition-colors overflow-hidden">
+                        <img id="sim-local-avatar" src="" class="w-full h-full object-cover">
+                    </div>
+                    <span id="sim-local-name" class="font-900 text-sm md:text-xl truncate w-full text-center">LOCAL</span>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="text-4xl md:text-7xl font-900 tracking-tighter flex items-center gap-4">
+                        <span id="sim-goles-local">0</span>
+                        <span class="text-gray-700">-</span>
+                        <span id="sim-goles-visitante">0</span>
+                    </div>
+                    <div id="sim-timer" class="mt-2 bg-[#10B981]/10 text-[#10B981] px-4 py-1 rounded-full text-sm font-900">00:00</div>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 group w-1/3">
+                    <div class="w-16 h-16 md:w-24 md:h-24 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-[#F43F5E]/50 transition-colors overflow-hidden">
+                        <img id="sim-visit-avatar" src="" class="w-full h-full object-cover">
+                    </div>
+                    <span id="sim-visit-name" class="font-900 text-sm md:text-xl truncate w-full text-center">VISITANTE</span>
+                </div>
+            </div>
+
+            <!-- Field Canvas -->
+            <div class="relative w-full max-w-2xl h-[300px] md:h-[400px] bg-[#1a472a] rounded-2xl shadow-2xl border-4 border-white/20 overflow-hidden mb-6 group cursor-crosshair">
+                <canvas id="match-canvas" class="w-full h-full"></canvas>
+                <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/40 to-transparent"></div>
+            </div>
+
+            <!-- Event Feed -->
+            <div id="sim-event-feed" class="w-full max-w-2xl h-24 overflow-y-auto bg-black/30 rounded-xl p-4 font-600 text-sm text-gray-400 space-y-2 border border-white/5">
+                <div class="text-white">¡Preparados para el pitido inicial! ⚽</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around p-2 pb-safe z-30">
+        <a href="dashboard.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Cartas</span>
+        </a>
+        <a href="sobres.html" class="flex flex-col items-center bg-gradient-premium text-white w-14 h-14 rounded-full justify-center shadow-[0_4px_15px_rgba(59,130,246,0.5)] -mt-6 border-4 border-[#060612]" data-page="sobres">
+            <ion-icon name="cube" class="text-2xl drop-shadow-md"></ion-icon>
+        </a>
+        <a href="equipo.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="equipo">
+            <ion-icon name="shirt" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Equipo</span>
+        </a>
+        <a href="mercado.html" class="flex flex-col items-center p-2 text-gray-400 hover:text-white transition-colors" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-600 mt-1">Mercado</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=3"></script>
+    <script src="js/auth.js?v=3"></script>
+    <script src="js/match-engine.js?v=3"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]', 'shadow-[inset_2px_0_0_#3B82F6]');
+                    el.classList.remove('text-gray-400', 'hover:bg-white/5');
+                } else {
+                    el.classList.add('text-[#3B82F6]');
+                    el.classList.remove('text-gray-400');
+                }
+            });
+        });
+        let currentTournamentId = null;
+        let countdownTimer = null;
+        let statusInterval = null;
+
+        async function initTournament() {
+            await updateTournamentStatus();
+            statusInterval = setInterval(updateTournamentStatus, 5000);
+            updateHallOfFame();
+        }
+
+        async function updateTournamentStatus() {
+            try {
+                const data = await api.fetch('/torneos.php?path=activo');
+                
+                if (!data.torneo) {
+                    document.getElementById('tournament-title').innerText = "No hay torneos activos";
+                    return;
+                }
+
+                const t = data.torneo;
+                currentTournamentId = t.id;
+                document.getElementById('tournament-title').innerText = t.nombre;
+                
+                if (t.estado === 'esperando') {
+                    showWaiting(t, data.participantes);
+                } else {
+                    showInCourse(t, data.participantes, data.partidos);
+                }
+
+                startCountdown(t.inicio_programado, data.server_time);
+            } catch (e) {
+                console.error("Error fetching tournament:", e);
+            }
+        }
+
+        function showWaiting(t, participants) {
+            document.getElementById('waiting-section').classList.remove('hidden');
+            document.getElementById('bracket-section').classList.add('hidden');
+            document.getElementById('tournament-subtitle').innerHTML = `<span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span> Fase de Inscripción (${participants.length}/8)`;
+            
+            const grid = document.getElementById('participants-grid');
+            grid.innerHTML = '';
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            let registered = false;
+
+            for (let i = 0; i < 8; i++) {
+                const p = participants[i];
+                if (p) {
+                    if (user && p.user_id == user.user_id) registered = true;
+                    grid.innerHTML += `
+                        <div class="bg-[#1a1a2e] border border-gray-700 p-4 rounded-xl flex flex-col items-center gap-3 shadow-lg">
+                            <img src="${p.avatar_url || 'https://ui-avatars.com/api/?name='+p.username}" class="w-12 h-12 rounded-full border border-gray-600">
+                            <div class="font-900 text-sm truncate w-full text-center">${p.username}</div>
+                        </div>
+                    `;
+                } else {
+                    grid.innerHTML += `
+                        <div class="bg-white/5 border border-dashed border-gray-700 p-4 rounded-xl flex flex-col items-center gap-3 slot-pulsate">
+                            <div class="w-12 h-12 rounded-full bg-gray-800"></div>
+                            <div class="text-xs text-gray-500 font-900">ESPERANDO...</div>
+                        </div>
+                    `;
+                }
+            }
+
+            const joinBtn = document.getElementById('join-btn');
+            const joinedMsg = document.getElementById('already-joined');
+            
+            if (registered) {
+                joinBtn.classList.add('hidden');
+                joinedMsg.classList.remove('hidden');
+            } else if (participants.length < 8) {
+                joinBtn.classList.remove('hidden');
+                joinedMsg.classList.add('hidden');
+            } else {
+                joinBtn.classList.add('hidden');
+                joinedMsg.classList.add('hidden');
+            }
+        }
+
+        function showInCourse(t, participants, matches) {
+            document.getElementById('waiting-section').classList.add('hidden');
+            document.getElementById('bracket-section').classList.remove('hidden');
+            document.getElementById('tournament-subtitle').innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Torneo en Juego`;
+            document.getElementById('countdown-container').classList.add('hidden');
+
+            renderBracket(matches);
+        }
+
+        function renderBracket(matches) {
+            const container = document.getElementById('bracket-render');
+            container.innerHTML = '';
+
+            const rounds = {
+                'cuartos': matches.filter(m => m.ronda === 'cuartos'),
+                'semifinal': matches.filter(m => m.ronda === 'semifinal'),
+                'final': matches.filter(m => m.ronda === 'final')
+            };
+
+            const roundNames = ['cuartos', 'semifinal', 'final'];
+            
+            roundNames.forEach(r => {
+                const col = document.createElement('div');
+                col.className = 'bracket-column';
+                
+                const rMatches = rounds[r];
+                // In case semis or final aren't created yet, show empty slots if previous round advanced
+                let count = r === 'cuartos' ? 4 : (r === 'semifinal' ? 2 : 1);
+                
+                for(let i=0; i<count; i++) {
+                    const m = rMatches[i];
+                    if (m) {
+                        const localWinner = m.ganador_id && m.ganador_id == m.user_local;
+                        const visitWinner = m.ganador_id && m.ganador_id == m.user_visitante;
+                        
+                        // Add click for simulation
+                        const isPlayed = m.ganador_id !== null;
+                        const clickHandler = `onclick='verSimulacion(${JSON.stringify(m).replace(/'/g, "&apos;")})'`;
+                        
+                        col.innerHTML += `
+                            <div class="match-card ${m.ganador_id ? 'winner' : 'active'} cursor-pointer hover:scale-105" ${clickHandler}>
+                                <div class="flex justify-between items-center gap-4 mb-2 ${m.ganador_id && !localWinner ? 'opacity-40 line-through' : ''}">
+                                    <span class="font-600 text-sm truncate max-w-[100px]">${m.local_name || 'Bot'}</span>
+                                    <span class="font-900 text-[#3B82F6]">${m.goles_local ?? '-'}</span>
+                                </div>
+                                <div class="flex justify-between items-center gap-4 ${m.ganador_id && !visitWinner ? 'opacity-40 line-through' : ''}">
+                                    <span class="font-600 text-sm truncate max-w-[100px]">${m.visitante_name || 'Bot'}</span>
+                                    <span class="font-900 text-[#3B82F6]">${m.goles_visitante ?? '-'}</span>
+                                </div>
+                                ${m.ronda === 'final' && m.ganador_id ? `<div class="mt-2 text-center text-[#ffd700] text-[10px] font-900 uppercase tracking-tighter">🏆 CAMPEÓN</div>` : ''}
+                                ${!isPlayed ? `<div class="mt-1 text-center text-[8px] font-900 text-blue-400">VER EN DIRECTO ⚡</div>` : `<div class="mt-1 text-center text-[8px] font-900 text-gray-500">RESUMEN DISPONIBLE</div>`}
+                            </div>
+                        `;
+                    } else {
+                        col.innerHTML += `
+                            <div class="match-card opacity-20 border-dashed">
+                                <div class="flex justify-between gap-4 mb-2"><span class="text-xs">TBD</span><span>-</span></div>
+                                <div class="flex justify-between gap-4"><span class="text-xs">TBD</span><span>-</span></div>
+                            </div>
+                        `;
+                    }
+                }
+                container.appendChild(col);
+            });
+        }
+
+        async function joinTournament() {
+            const btn = document.getElementById('join-btn');
+            btn.disabled = true;
+            btn.innerText = "PROCESANDO...";
+
+            try {
+                const data = await api.fetch('/torneos.php?path=inscribirse', {
+                    method: 'POST',
+                    body: JSON.stringify({ torneo_id: currentTournamentId })
+                });
+                if (data.success) {
+                    updateTournamentStatus();
+                } else {
+                    alert(data.error || "Error al inscribirse");
+                    btn.disabled = false;
+                    btn.innerText = "⚡ UNIRME AL TORNEO";
+                }
+            } catch (e) {
+                alert("Error de conexión");
+                btn.disabled = false;
+            }
+        }
+
+        function startCountdown(targetDate, serverTime) {
+            if (countdownTimer) clearInterval(countdownTimer);
+            
+            const target = new Date(targetDate).getTime();
+            const now = new Date(serverTime).getTime();
+            let diff = target - now;
+
+            countdownTimer = setInterval(() => {
+                if (diff <= 0) {
+                    document.getElementById('countdown-timer').innerText = "00:00:00";
+                    clearInterval(countdownTimer);
+                    return;
+                }
+
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown-timer').innerText = 
+                    `${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                
+                diff -= 1000;
+            }, 1000);
+        }
+
+        async function updateHallOfFame() {
+            // ... (keep current function)
+        }
+
+        let matchEngine = null;
+        let simInterval = null;
+
+        function verSimulacion(m) {
+            const modal = document.getElementById('modal-simulacion');
+            modal.classList.remove('hidden');
+            
+            document.getElementById('sim-local-name').innerText = m.local_name || 'Local';
+            document.getElementById('sim-visit-name').innerText = m.visitante_name || 'Visitante';
+            document.getElementById('sim-local-avatar').src = `https://ui-avatars.com/api/?name=${m.local_name || 'L'}&background=random&color=fff`;
+            document.getElementById('sim-visit-avatar').src = `https://ui-avatars.com/api/?name=${m.visitante_name || 'V'}&background=random&color=fff`;
+            
+            const gLocal = document.getElementById('sim-goles-local');
+            const gVisit = document.getElementById('sim-goles-visitante');
+            const timer = document.getElementById('sim-timer');
+            const feed = document.getElementById('sim-event-feed');
+            
+            gLocal.innerText = '0';
+            gVisit.innerText = '0';
+            timer.innerText = '00:00';
+            feed.innerHTML = '<div class="text-white">¡Preparados para el pitido inicial! ⚽</div>';
+
+            const canvas = document.getElementById('match-canvas');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            if (matchEngine) matchEngine.stop();
+            matchEngine = new MatchEngine('match-canvas', { name: m.local_name }, { name: m.visitante_name });
+            matchEngine.start();
+
+            // Simulate the match visually
+            let currentMin = 0;
+            let finalLocal = m.goles_local ?? Math.floor(Math.random() * 4);
+            let finalVisit = m.goles_visitante ?? Math.floor(Math.random() * 4);
+            
+            if (simInterval) clearInterval(simInterval);
+            
+            simInterval = setInterval(() => {
+                currentMin++;
+                timer.innerText = `${String(Math.floor(currentMin/60)).padStart(2,'0')}:${String(currentMin%60).padStart(2,'0')}`;
+                
+                // Random events and goals
+                if (currentMin % 20 === 0 && currentMin < 90) {
+                    const side = Math.random() > 0.5 ? 'local' : 'visit';
+                    if (side === 'local') matchEngine.setBallTarget(0.8, 0.5);
+                    else matchEngine.setBallTarget(0.2, 0.5);
+                    feed.innerHTML = `<div>${currentMin}' - ¡Ataque peligroso de ${side === 'local' ? m.local_name : m.visitante_name}!</div>` + feed.innerHTML;
+                }
+
+                // If match was already played, distribute goals over time
+                if (m.ganador_id) {
+                    if (currentMin === 30 && finalLocal > 0) {
+                        gLocal.innerText = '1';
+                        matchEngine.setBallTarget(0.95, 0.5);
+                        feed.innerHTML = `<div class="text-[#10B981] font-900">30' - ¡GOOOOOL de ${m.local_name}!</div>` + feed.innerHTML;
+                    }
+                    if (currentMin === 60 && finalVisit > 0) {
+                        gVisit.innerText = '1';
+                        matchEngine.setBallTarget(0.05, 0.5);
+                        feed.innerHTML = `<div class="text-[#F43F5E] font-900">60' - ¡GOOOOOL de ${m.visitante_name}!</div>` + feed.innerHTML;
+                    }
+                    if (currentMin >= 90) {
+                        gLocal.innerText = m.goles_local;
+                        gVisit.innerText = m.goles_visitante;
+                    }
+                }
+
+            }, 300); // Slower simulation for realism (was 100)
+        }
+
+        function cerrarSimulacion() {
+            document.getElementById('modal-simulacion').classList.add('hidden');
+            if (matchEngine) matchEngine.stop();
+            if (simInterval) clearInterval(simInterval);
+        }
+
+        document.getElementById('logout-btn')?.addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        });
+
+        initTournament();
+    </script>
+</body>
+</html>

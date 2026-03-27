@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Pass S1 - PaniniFC</title>
+    <meta name="description" content="Panini Elite Pass: Temporada 1 - El Despertar. Gana XP y desbloquea recompensas exclusivas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=12">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .reward-track { scrollbar-width: none; }
+        .reward-track::-webkit-scrollbar { display: none; }
+
+        @keyframes xp-fill { from { width: 0; } }
+
+        .reward-card {
+            flex-shrink: 0;
+            width: 160px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 12px;
+            gap: 10px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+            position: relative;
+            cursor: default;
+        }
+        .reward-card.current {
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3), inset 0 0 20px rgba(255,215,0,0.05);
+        }
+        .reward-card.claimed {
+            border-color: #10B981;
+        }
+        .reward-card.locked {
+            opacity: 0.35;
+            filter: grayscale(0.8);
+        }
+        .reward-card:not(.locked):hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+        .reward-card.claimed::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            background: rgba(16,185,129,0.15);
+            backdrop-filter: blur(2px);
+            border-radius: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #10B981;
+        }
+        .level-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            border: 2px solid rgba(255,255,255,0.1);
+            margin-top: auto;
+        }
+        .level-badge.unlocked {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border-color: #ffd700;
+            color: #000;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.4);
+        }
+        .connector {
+            width: 40px;
+            height: 2px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.1);
+            align-self: center;
+            margin-bottom: 60px;
+        }
+        .connector.filled {
+            background: linear-gradient(to right, #10B981, #3B82F6);
+        }
+
+        @keyframes star-pulse {
+            0%, 100% { transform: scale(1) rotate(-5deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+        }
+        .star-pulse { animation: star-pulse 2s ease-in-out infinite; }
+
+        @keyframes float-in {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .float-in { animation: float-in 0.6s ease forwards; }
+    </style>
+</head>
+<body class="bg-dark text-white font-inter h-screen flex flex-col overflow-hidden">
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="px-4 md:px-8 py-4 flex items-center justify-between border-b border-white/5 bg-black/30 backdrop-blur-xl shrink-0">
+        <div class="flex items-center gap-4">
+            <button onclick="history.back()" class="w-11 h-11 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 transition-all active:scale-95">
+                <ion-icon name="arrow-back" class="text-2xl"></ion-icon>
+            </button>
+            <div>
+                <h1 class="text-2xl md:text-3xl font-900 tracking-tighter">
+                    <span class="text-yellow-400">⭐ ELITE</span> <span class="text-gradient">PASS</span>
+                </h1>
+                <p class="text-[9px] font-900 text-gray-500 tracking-[0.3em] uppercase">Temporada 1 · El Despertar</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-right bg-red-900/30 border border-red-500/30 px-4 py-2 rounded-xl">
+                <p class="text-[9px] font-900 text-gray-500 uppercase tracking-wider">Expira</p>
+                <p class="text-sm font-900 text-red-400" id="countdown">--d --h</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Widget -->
+    <div class="px-4 md:px-8 py-5 bg-gradient-to-b from-black/20 to-transparent border-b border-white/5 shrink-0">
+        <div class="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center gap-6">
+            <!-- Level Display -->
+            <div class="flex items-center gap-4 flex-1">
+                <div class="relative flex-shrink-0">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center font-900 text-3xl text-black shadow-xl shadow-yellow-400/30 star-pulse" id="current-level-display">?</div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <p class="text-xs font-900 text-gray-400 uppercase tracking-widest">Tu progreso</p>
+                        <p class="text-[10px] font-900 text-yellow-400"><span id="xp-current">0</span> / <span id="xp-needed">1000</span> XP</p>
+                    </div>
+                    <div class="w-full h-3 bg-gray-800/80 rounded-full overflow-hidden">
+                        <div id="xp-bar" class="h-full bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500 rounded-full transition-all duration-1000 relative"
+                             style="width:0%">
+                            <div class="absolute right-0 top-0 h-full w-4 bg-white/40 blur-sm rounded-full"></div>
+                        </div>
+                    </div>
+                    <p class="text-[9px] text-gray-600 mt-1">Siguiente nivel: <span id="next-level-display" class="text-yellow-500">?</span></p>
+                </div>
+            </div>
+            <!-- How to earn XP -->
+            <div class="flex flex-wrap gap-2 shrink-0">
+                <span class="flex items-center gap-1.5 text-[9px] font-900 bg-blue-500/10 border border-blue-500/20 px-3 py-1.5 rounded-full uppercase tracking-widest text-blue-400">
+                    <ion-icon name="football"></ion-icon> Partidos +200 XP
+                </span>
+                <span class="flex items-center gap-1.5 text-[9px] font-900 bg-purple-500/10 border border-purple-500/20 px-3 py-1.5 rounded-full uppercase tracking-widest text-purple-400">
+                    <ion-icon name="cube"></ion-icon> Sobres +20 XP
+                </span>
+                <span class="flex items-center gap-1.5 text-[9px] font-900 bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full uppercase tracking-widest text-green-400">
+                    <ion-icon name="calendar"></ion-icon> Login Diario +150 XP
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reward Track -->
+    <div class="flex-1 reward-track overflow-x-auto overflow-y-hidden px-4 md:px-8 py-6 pb-28">
+        <div id="rewards-track-inner" class="flex items-stretch gap-0 w-max min-h-full">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around items-center p-2 pb-safe z-30">
+        <a href="dashboard.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Álbum</span>
+        </a>
+        <a href="elite-pass.html" class="btn-mobile-fab" data-page="elite-pass">
+            <ion-icon name="star" class="text-3xl text-yellow-400"></ion-icon>
+        </a>
+        <a href="mercado.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Mercado</span>
+        </a>
+        <a href="liga.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="liga">
+            <ion-icon name="trophy" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Liga</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=7"></script>
+    <script src="js/auth.js?v=7"></script>
+    <script src="js/toast.js?v=7"></script>
+    <script>
+    const REWARDS = [
+        { lvl: 1,  type: 'coins',  val: 500,    icon: 'logo-bitcoin', color: '#ffd700', label: 'Arranque de Temporada' },
+        { lvl: 2,  type: 'coins',  val: 500,    icon: 'logo-bitcoin', color: '#ffd700', label: 'Sueldo Semanal' },
+        { lvl: 3,  type: 'gems',   val: 30,     icon: 'diamond',      color: '#10B981', label: 'Gemas Verdes' },
+        { lvl: 4,  type: 'pack',   val: 'Bronce',icon: 'cube',        color: '#cd7f32', label: 'Sobre Bronce' },
+        { lvl: 5,  type: 'gems',   val: 50,     icon: 'diamond',      color: '#10B981', label: 'BONUS ÉLITE 🔥' },
+        { lvl: 6,  type: 'coins',  val: 1000,   icon: 'logo-bitcoin', color: '#ffd700', label: 'Bonus Grande' },
+        { lvl: 7,  type: 'pack',   val: 'Plata', icon: 'cube',        color: '#c0c0c0', label: 'Sobre Plata' },
+        { lvl: 8,  type: 'gems',   val: 75,     icon: 'diamond',      color: '#10B981', label: 'Gran Entrenador' },
+        { lvl: 9,  type: 'coins',  val: 1500,   icon: 'logo-bitcoin', color: '#ffd700', label: 'Fondo de Maniobra' },
+        { lvl: 10, type: 'pack',   val: '⭐ ORO', icon: 'cube',       color: '#ffd700', label: 'HITO · Sobre de Oro' },
+        { lvl: 11, type: 'coins',  val: 1000,   icon: 'logo-bitcoin', color: '#ffd700', label: 'Reposición' },
+        { lvl: 12, type: 'gems',   val: 100,    icon: 'diamond',      color: '#10B981', label: 'Caja de Gemas' },
+        { lvl: 13, type: 'pack',   val: 'Elite', icon: 'cube',        color: '#8B5CF6', label: 'Sobre Élite' },
+        { lvl: 14, type: 'coins',  val: 2000,   icon: 'logo-bitcoin', color: '#ffd700', label: 'Gran Premio' },
+        { lvl: 15, type: 'gems',   val: 150,    icon: 'diamond',      color: '#10B981', label: 'GRAN MAESTRO 💎' },
+        { lvl: 16, type: 'pack',   val: 'Élite', icon: 'cube',        color: '#8B5CF6', label: 'Sobre Élite x2' },
+        { lvl: 17, type: 'coins',  val: 2500,   icon: 'logo-bitcoin', color: '#ffd700', label: 'Tesorería Final' },
+        { lvl: 18, type: 'gems',   val: 200,    icon: 'diamond',      color: '#10B981', label: 'Caja Diam. Grande' },
+        { lvl: 19, type: 'pack',   val: 'PRO', icon: 'cube',          color: '#ff00ea', label: 'Sobre PRO Icono' },
+        { lvl: 20, type: 'legend', val: 'LEYENDA', icon: 'star',      color: '#ffd700', label: '👑 LEYENDA SUPREMA' },
+    ];
+
+    async function init() {
+        try {
+            const me = await api.fetch('/auth.php?action=me');
+            if (!me || !me.id) { window.location.href = 'login.html'; return; }
+
+            const lvl = me.nivel || 1;
+            const xp = me.xp || 0;
+            const xpNeeded = lvl * 1000;
+            const pct = Math.min(100, (xp / xpNeeded) * 100);
+
+            document.getElementById('current-level-display').innerText = lvl;
+            document.getElementById('next-level-display').innerText = lvl + 1;
+            document.getElementById('xp-current').innerText = xp;
+            document.getElementById('xp-needed').innerText = xpNeeded;
+            setTimeout(() => {
+                document.getElementById('xp-bar').style.width = pct + '%';
+            }, 200);
+
+            buildTrack(lvl);
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+        } catch(e) {
+            console.error(e);
+        }
+    }
+
+    function buildTrack(userLevel) {
+        const container = document.getElementById('rewards-track-inner');
+        container.innerHTML = '';
+
+        REWARDS.forEach((r, idx) => {
+            const isClaimed = r.lvl < userLevel;
+            const isCurrent = r.lvl === userLevel;
+            const isLocked = r.lvl > userLevel;
+
+            // Connector before each card (except first)
+            if (idx > 0) {
+                const conn = document.createElement('div');
+                conn.className = 'connector' + (isClaimed || isCurrent ? ' filled' : '');
+                container.appendChild(conn);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'reward-card float-in' +
+                (isClaimed ? ' claimed' : '') +
+                (isCurrent ? ' current' : '') +
+                (isLocked ? ' locked' : '');
+            card.style.animationDelay = (idx * 0.04) + 's';
+
+            const isSpecial = r.lvl === 10 || r.lvl === 20;
+
+            card.innerHTML = `
+                <div class="text-[9px] font-900 uppercase tracking-widest text-center mb-1" style="color: ${isSpecial ? r.color : '#6b7280'}">${r.label}</div>
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl relative" style="background: ${r.color}15; border: 1px solid ${r.color}40">
+                    <ion-icon name="${r.icon}" style="color:${r.color}" class="${isSpecial ? 'animate-pulse' : ''}"></ion-icon>
+                    ${isSpecial ? `<div class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-500 animate-ping"></div>` : ''}
+                </div>
+                <div class="font-900 text-sm" style="color:${r.color}">${r.val}</div>
+                ${r.type === 'legend' ? `<div class="text-[8px] text-center text-gray-400 font-900 uppercase tracking-widest">Carta Icono Aleatoria</div>` : ''}
+                <div class="level-badge ${!isLocked ? 'unlocked' : ''}">${r.lvl}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Scroll to current
+        setTimeout(() => {
+            const cards = container.querySelectorAll('.reward-card.current');
+            if (cards.length) {
+                cards[0].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        }, 500);
+    }
+
+    function updateCountdown() {
+        // Season ends April 30
+        const end = new Date('2026-04-30T23:59:59');
+        const now = new Date();
+        const diff = end - now;
+        if (diff <= 0) { document.getElementById('countdown').innerText = 'FIN'; return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById('countdown').innerText = `${d}d ${h}h`;
+    }
+
+    // Active nav highlight
+    document.addEventListener('DOMContentLoaded', () => {
+        const page = 'elite-pass';
+        document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+            if (el.classList.contains('nav-mobile-item')) {
+                el.classList.add('active', 'text-[#10B981]');
+            }
+        });
+    });
+
+    init();
+    </script>
+</body>
+</html>

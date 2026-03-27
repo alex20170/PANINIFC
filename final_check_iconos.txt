@@ -1,0 +1,10 @@
+﻿id	nombre	apellido	equipo_id	rareza	imagen_url
+3	Pel??		NULL	icono	https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Pel%C3%A9_1966.jpg/440px-Pel%C3%A9_1966.jpg
+11	Pau	Cubarsí	3	oro	https://media.api-sports.io/football/players/145.png
+15	Ilkay	Gündogan	NULL	icono	https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_01.jpg
+62	Jan	Oblak	3	oro	https://media.api-sports.io/football/players/167.png
+66	Julian	Alvarez	3	oro	https://media.api-sports.io/football/players/277.png
+67	Antoine	Griezmann	3	oro	https://media.api-sports.io/football/players/145.png
+87	Zinedine	Zidane	1	icono	https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_01.jpg
+88	Ronaldinho	Gaucho	2	icono	https://upload.wikimedia.org/wikipedia/commons/e/e7/Ronaldinho_11feb2007.jpg
+89	Andr??s	Iniesta	2	icono	https://upload.wikimedia.org/wikipedia/commons/6/67/Andr%C3%A9s_Iniesta.jpg

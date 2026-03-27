@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Global - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white font-inter flex h-screen overflow-hidden">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto relative bg-[#060612]">
+        
+        <header class="flex md:hidden items-center justify-between p-4 border-b border-gray-800 bg-[#11111a] z-20">
+            <div class="text-xl font-900 flex items-center gap-2"><ion-icon name="earth" class="text-[#06B6D4]"></ion-icon> Ranking Global</div>
+        </header>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto w-full pb-24 md:pb-10">
+            
+            <!-- Podium Hall of Fame -->
+            <div id="podium-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 items-end">
+                <!-- Bronze (3rd) -->
+                <div id="podium-3" class="order-3 md:order-1 glass-premium rounded-[40px] p-8 text-center border-b-4 border-[#b8860b] shadow-[0_10px_30px_rgba(184,134,11,0.2)]">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <img id="avatar-3" src="" class="w-full h-full rounded-full border-4 border-[#b8860b] shadow-xl">
+                        <div class="absolute -bottom-2 -right-2 bg-[#b8860b] text-white w-10 h-10 rounded-full flex items-center justify-center font-900 text-xl border-2 border-white">3</div>
+                    </div>
+                    <h3 id="name-3" class="font-900 text-xl mb-1">---</h3>
+                    <p id="pts-3" class="text-[#b8860b] font-900">0 PTS</p>
+                </div>
+                <!-- GOLD (1st) -->
+                <div id="podium-1" class="order-1 md:order-2 glass-premium rounded-[40px] p-10 text-center border-b-4 border-[#ffd700] shadow-[0_15px_40px_rgba(255,215,0,0.3)] transform scale-105 z-10 relative">
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-5xl text-[#ffd700] animate-bounce"><ion-icon name="trophy"></ion-icon></div>
+                    <div class="relative w-32 h-32 mx-auto mb-6">
+                        <img id="avatar-1" src="" class="w-full h-full rounded-full border-4 border-[#ffd700] shadow-2xl">
+                        <div class="absolute -bottom-2 -right-2 bg-[#ffd700] text-black w-12 h-12 rounded-full flex items-center justify-center font-900 text-2xl border-4 border-white">1</div>
+                    </div>
+                    <h3 id="name-1" class="font-900 text-2xl mb-1">---</h3>
+                    <p id="pts-1" class="text-[#ffd700] font-900 text-2xl">0 PTS</p>
+                </div>
+                <!-- Silver (2nd) -->
+                <div id="podium-2" class="order-2 md:order-3 glass-premium rounded-[40px] p-8 text-center border-b-4 border-gray-300 shadow-[0_10px_30px_rgba(209,213,219,0.2)] md:h-[90%]">
+                    <div class="relative w-28 h-28 mx-auto mb-4">
+                        <img id="avatar-2" src="" class="w-full h-full rounded-full border-4 border-gray-300 shadow-xl">
+                        <div class="absolute -bottom-2 -right-2 bg-gray-300 text-black w-10 h-10 rounded-full flex items-center justify-center font-900 text-xl border-2 border-white">2</div>
+                    </div>
+                    <h3 id="name-2" class="font-900 text-xl mb-1">---</h3>
+                    <p id="pts-2" class="text-gray-300 font-900">0 PTS</p>
+                </div>
+            </div>
+
+            <!-- Tabla Ranking -->
+            <div class="bg-[#11111a]/80 border border-gray-800 rounded-2xl p-0 md:p-6 backdrop-blur-md overflow-hidden">
+                <div class="overflow-x-auto w-full">
+                    <table class="w-full text-left border-collapse min-w-[500px]">
+                        <thead class="bg-[#1a1a2e]">
+                            <tr class="text-gray-500 font-900 text-xs tracking-widest uppercase">
+                                <th class="py-4 px-6 rounded-tl-lg">Pos</th>
+                                <th class="py-4 px-6">Dueño del Equipo</th>
+                                <th class="py-4 px-6 text-center">Partidos J.</th>
+                                <th class="py-4 px-6 text-right rounded-tr-lg">Pts. Históricos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-global-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- AdSense Banner -->
+            <div id="ad-ranking" class="mt-8 flex justify-center w-full max-w-[300px] mx-auto min-h-[250px] ad-container"></div>
+        </div>
+    </main>
+
+    <!-- Mobile Nav (High Fidelity) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around items-center p-2 pb-safe z-30">
+        <a href="dashboard.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Álbum</span>
+        </a>
+        <a href="sobres.html" class="btn-mobile-fab" data-page="sobres">
+            <ion-icon name="cube" class="text-3xl"></ion-icon>
+        </a>
+        <a href="mercado.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Mercado</span>
+        </a>
+        <a href="liga.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="liga">
+            <ion-icon name="trophy" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Liga</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=4.2"></script>
+    <script src="js/auth.js?v=4.2"></script>
+    <script src="js/toast.js?v=4.2"></script>
+    <script src="js/ranking.js?v=4.2"></script>
+    <script src="js/ads.js?v=4.2"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            initRanking();
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]');
+                } else if(el.classList.contains('nav-mobile-item')) {
+                    el.classList.add('active');
+                    el.classList.add('text-[#10B981]');
+                }
+            });
+            if(typeof mostrarAnuncio === 'function') setTimeout(() => mostrarAnuncio('ad-ranking', 'rectangle'), 1000);
+        });
+
+        async function cargarRankingGlobal() {
+            try {
+                const data = await api.fetch('/ranking.php?action=global');
+                const tbody = document.getElementById('ranking-global-body');
+                tbody.innerHTML = '';
+                
+                // Populate Podium (Top 3)
+                for (let i = 0; i < 3; i++) {
+                    const u = data[i];
+                    const num = i + 1;
+                    if (u) {
+                        document.getElementById(`name-${num}`).innerText = u.username;
+                        document.getElementById(`pts-${num}`).innerText = u.puntos_totales + " PTS";
+                        document.getElementById(`avatar-${num}`).src = u.avatar_url || `https://ui-avatars.com/api/?name=${encodeURI(u.username)}&background=random&color=fff&bold=true`;
+                    } else {
+                        document.getElementById(`podium-${num}`).style.opacity = '0.3';
+                    }
+                }
+
+                // Populate Table (Excluding top 3 for cleaner look, or including all)
+                data.forEach((u, i) => {
+                    let color = 'text-gray-400';
+                    let bg = i % 2 == 0 ? 'bg-white/5' : 'bg-transparent';
+                    
+                    let posHTML = `${i+1}`;
+
+                    if (i === 0) { color = 'text-[#ffd700]'; posHTML = '<ion-icon name="medal" class="text-2xl text-[#ffd700] drop-shadow-[0_0_5px_#ffd700]"></ion-icon>'; }
+                    if (i === 1) { color = 'text-gray-300'; posHTML = '<ion-icon name="medal" class="text-2xl text-gray-300 drop-shadow-[0_0_5px_#d1d5db]"></ion-icon>'; }
+                    if (i === 2) { color = 'text-[#b8860b]'; posHTML = '<ion-icon name="medal" class="text-2xl text-[#b8860b] drop-shadow-[0_0_5px_#b8860b]"></ion-icon>'; }
+
+                    const proBadge = (u.is_pro == 1) ? '<span class="ml-2 bg-gradient-to-r from-[#ffd700] to-[#b8860b] text-black text-[9px] px-1.5 py-0.5 rounded font-900 border border-black shadow-[0_0_5px_rgba(255,215,0,0.5)]">PRO</span>' : '';
+
+                    tbody.innerHTML += `
+                        <tr class="${bg} border-b border-gray-800 hover:bg-white/10 transition-colors">
+                            <td class="py-4 px-6 font-900 ${color} text-lg text-center">${posHTML}</td>
+                            <td class="py-4 px-6">
+                                <div class="flex items-center gap-4">
+                                    <img src="${u.avatar_url || 'https://ui-avatars.com/api/?name='+encodeURI(u.username)+'&background=random&color=fff&bold=true'}" class="w-10 h-10 rounded-full border-2 border-gray-700 shadow-md">
+                                    <span class="font-600 text-white text-lg">${u.username} ${proBadge}</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-6 text-center text-gray-400 font-600 text-lg">${u.partidos}</td>
+                            <td class="py-4 px-6 text-right font-900 text-[#06B6D4] text-2xl">${u.puntos_totales}</td>
+                        </tr>
+                    `;
+                });
+                
+                if(data.length === 0){
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center py-10 text-gray-500 font-600 text-lg">No hay datos en el ranking todavía.</td></tr>';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('ranking-global').innerHTML = '<tr><td colspan="4" class="text-center py-10 text-red-500 font-600">Error al cargar el ranking</td></tr>';
+            }
+        }
+    </script>
+    <script src="js/pwa.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado'))
+        .catch(err => console.log('SW error:', err));
+    }
+    </script>
+    <script src="js/global.js?v=4"></script>
+</body>
+</html>

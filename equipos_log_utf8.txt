@@ -1,0 +1,11 @@
+﻿id	nombre	liga_id	escudo_url	color_primario
+1	Real Madrid	1	https://media.api-sports.io/football/teams/541.png	#FFFFFF
+2	FC Barcelona	1	https://media.api-sports.io/football/teams/529.png	#004D98
+3	Atl├®tico Madrid	1	https://media.api-sports.io/football/teams/530.png	#CB3524
+4	Manchester City	2	https://media.api-sports.io/football/teams/50.png	#6CABDD
+5	Liverpool FC	2	https://media.api-sports.io/football/teams/40.png	#C8102E
+6	Bayern M├╝nchen	2	https://media.api-sports.io/football/teams/157.png	#DC052D
+7	Real Betis	1	https://media.api-sports.io/football/teams/543.png	#00954C
+8	Villarreal CF	1	https://media.api-sports.io/football/teams/533.png	#FEE300
+9	Valencia CF	1	https://media.api-sports.io/football/teams/527.png	#FFFFFF
+10	Sevilla FC	1	https://media.api-sports.io/football/teams/536.png	#FFFFFF

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Iconos PaniniFC</title>
+    <style>
+        body { background: #060612; color: white; font-family: sans-serif; text-align: center; padding: 40px; }
+        canvas { border: 2px solid #333; margin: 10px; background: white; }
+        .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        button { background: #10B981; color: black; border: none; padding: 15px 30px; font-weight: 900; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Generador de Iconos PWA</h1>
+    <p>Haz clic en el botón para generar y descargar todos los iconos necesarios.</p>
+    <button onclick="generateAll()">GENERAR Y DESCARGAR</button>
+    <div class="grid" id="container"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 192, 512];
+        
+        function drawIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo
+            ctx.fillStyle = '#10B981';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Balón ⚽ (Emoji simplificado o dibujo)
+            const fontSize = size * 0.5;
+            ctx.font = `${fontSize}px serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('⚽', size / 2, size * 0.4);
+            
+            // Texto PFC
+            const textSize = size * 0.15;
+            ctx.fillStyle = 'white';
+            ctx.font = `900 ${textSize}px sans-serif`;
+            ctx.fillText('PANINIFC', size / 2, size * 0.8);
+            
+            return canvas;
+        }
+
+        function download(canvas, size) {
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function generateAll() {
+            const container = document.getElementById('container');
+            container.innerHTML = '';
+            sizes.forEach(size => {
+                const canvas = drawIcon(size);
+                container.appendChild(canvas);
+                download(canvas, size);
+            });
+            alert('Iconos generados. Por favor, muévelos a /img/icons/');
+        }
+    </script>
+</body>
+</html>

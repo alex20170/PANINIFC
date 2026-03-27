@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white font-inter flex h-screen overflow-hidden">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative bg-[#060612]">
+        
+        <header class="flex md:hidden flex-col p-4 border-b border-gray-800 bg-[#11111a] z-20">
+            <div class="text-xl font-900 tracking-tighter text-white mb-3">MERCADO</div>
+        </header>
+
+        <div class="p-4 md:p-8 flex flex-col h-full mx-auto w-full max-w-7xl pb-24 md:pb-8">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 sticky top-0 bg-[#060612] z-10 py-4 border-b border-gray-800/50">
+                <div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+                    <button id="tab-general" class="bg-[#3B82F6] text-white px-6 py-2.5 rounded-xl font-900 shadow-md text-sm whitespace-nowrap transition-colors">COMPRAR CARTAS</button>
+                    <button id="tab-ventas" class="bg-[#1a1a2e] text-gray-400 px-6 py-2.5 rounded-xl font-900 text-sm whitespace-nowrap transition-colors hover:bg-white/5">MIS VENTAS</button>
+                </div>
+                
+                <div class="w-full md:w-auto relative flex gap-3">
+                    <div class="relative w-full md:w-64">
+                        <ion-icon name="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></ion-icon>
+                        <input type="text" id="search-input" placeholder="Buscar jugador..." class="w-full bg-[#11111a] border border-gray-700 text-white pl-10 pr-4 py-2.5 rounded-xl text-sm font-600 outline-none focus:border-[#3B82F6] transition-colors">
+                    </div>
+                </div>
+            </div>
+
+            <!-- AdSense Banner -->
+            <div id="ad-mercado" class="mb-4 flex justify-center w-full max-w-[728px] mx-auto min-h-[90px] ad-container"></div>
+
+            <!-- Market Grid -->
+            <div id="mercado-grid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 pb-20 mt-2 grid-mobile-2" style="scrollbar-width: thin;">
+                <!-- Cards render via JS -->
+                 <div class="col-span-full py-20 text-center"><ion-icon name="sync" class="animate-spin text-4xl text-[#3B82F6]"></ion-icon></div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Mobile Nav (High Fidelity) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around items-center p-2 pb-safe z-30">
+        <a href="dashboard.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Álbum</span>
+        </a>
+        <a href="sobres.html" class="btn-mobile-fab" data-page="sobres">
+            <ion-icon name="cube" class="text-3xl"></ion-icon>
+        </a>
+        <a href="mercado.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Mercado</span>
+        </a>
+        <a href="liga.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="liga">
+            <ion-icon name="trophy" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Liga</span>
+        </a>
+    </nav>
+    
+    <script src="js/api.js?v=4.2"></script>
+    <script src="js/auth.js?v=4.2"></script>
+    <script src="js/toast.js?v=4.2"></script>
+    <script src="js/cartas.js?v=4.2"></script>
+    <script src="js/ads.js?v=4.2"></script>
+    <script src="js/afiliados.js?v=4.2"></script>
+    <script src="js/mercado.js?v=4.2"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            initMercado();
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]');
+                } else if(el.classList.contains('nav-mobile-item')) {
+                    el.classList.add('active');
+                    el.classList.add('text-[#10B981]');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof mostrarAnuncio === 'function') setTimeout(() => mostrarAnuncio('ad-mercado', 'rectangle'), 1000);
+        });
+    </script>
+    <script src="js/pwa.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado'))
+        .catch(err => console.log('SW error:', err));
+    }
+    </script>
+    <script src="js/global.js?v=4"></script>
+</body>
+</html>

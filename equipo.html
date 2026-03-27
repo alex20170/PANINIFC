@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Equipo - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white font-inter flex h-screen overflow-hidden relative">
+    
+    <!-- Sidebar Desktop -->
+    <aside class="w-64 bg-[#11111a] border-r border-gray-800 hidden md:flex flex-col flex-shrink-0 relative z-20">
+        <div class="p-6 flex items-center justify-between">
+            <div class="text-3xl font-900 text-gradient tracking-tighter cursor-pointer" onclick="window.location.href='index.html'">PaniniFC</div>
+            <button id="music-toggle-desktop" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-gray-400 hover:text-white transition-all">
+                <ion-icon name="volume-mute" id="music-icon-desktop" class="text-xl"></ion-icon>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a href="dashboard.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="dashboard">
+                <ion-icon name="home" class="text-xl"></ion-icon> Inicio
+            </a>
+            <a href="coleccion.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="coleccion">
+                <ion-icon name="albums" class="text-xl"></ion-icon> Mi Álbum
+            </a>
+            <a href="equipo.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="equipo">
+                <ion-icon name="shirt" class="text-xl"></ion-icon> Mi Plantilla
+            </a>
+            <a href="intercambios.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="intercambios">
+                <ion-icon name="repeat" class="text-xl"></ion-icon> Intercambios Élite
+            </a>
+            <a href="sobres.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="sobres">
+                <ion-icon name="cube" class="text-xl"></ion-icon> Tienda Packs
+            </a>
+            <a href="mercado.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="mercado">
+                <ion-icon name="cart" class="text-xl"></ion-icon> Mercado
+            </a>
+            <a href="liga.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="liga">
+                <ion-icon name="trophy" class="text-xl"></ion-icon> Liga Profesional
+            </a>
+            <a href="ranking.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors" data-page="ranking">
+                <ion-icon name="earth" class="text-xl"></ion-icon> Ranking Global
+            </a>
+            <a href="tienda.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 font-900 border border-white/5 mt-4 group" data-page="tienda">
+                <ion-icon name="diamond" class="text-xl text-[#10B981] group-hover:scale-110 transition-transform"></ion-icon> <span class="text-gradient">Gemas y PRO</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800">
+            <button onclick="localStorage.removeItem('paninifc_token'); window.location.href='login.html';" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-gray-400 font-600 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                <ion-icon name="log-out" class="text-xl"></ion-icon> Salir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col md:flex-row h-screen overflow-hidden relative bg-[#060612]">
+        
+        <!-- Header / Topbar Mobile -->
+        <header class="flex md:hidden items-center p-4 border-b border-gray-800 bg-[#11111a] z-20 justify-between w-full shrink-0">
+            <div class="text-xl font-900 text-gradient tracking-tighter">Mi Equipo</div>
+            <div class="flex gap-2">
+                <button class="bg-[#3B82F6] text-white font-900 px-4 py-1.5 rounded-lg text-xs" onclick="toggleDrawer()">Plantilla</button>
+                <button id="btn-guardar-mob" class="bg-[#1a1a2e] border border-gray-700 font-600 px-4 py-1.5 rounded-lg text-sm" onclick="guardarEquipo()">Guardar</button>
+            </div>
+        </header>
+
+        <!-- The Pitch Area -->
+        <div class="flex-1 overflow-auto md:p-8 flex flex-col items-center bg-[#0a0a10] relative pb-28 md:pb-8 scrollbar-hide">
+            <div class="absolute top-0 w-full h-full from-[#10B981]/5 to-transparent bg-gradient-to-b pointer-events-none z-0"></div>
+
+            <!-- Stats Bar (Desktop) -->
+            <div class="hidden md:flex w-full max-w-4xl justify-between items-center bg-[#11111a]/80 backdrop-blur-md border border-gray-800 rounded-2xl p-4 mb-6 z-10 shadow-lg">
+                <div class="flex items-center gap-6">
+                    <div class="flex flex-col items-center">
+                        <div class="text-[10px] font-900 text-gray-500 uppercase tracking-widest">SLOTS EQUIPO</div>
+                        <div class="flex gap-1 mt-1">
+                            <button class="slot-btn w-8 h-8 rounded-lg font-900 text-xs flex items-center justify-center transition-all bg-[#10B981] text-black border border-[#10B981]" data-slot="1" onclick="switchSlot(1)">1</button>
+                            <button class="slot-btn w-8 h-8 rounded-lg font-900 text-xs flex items-center justify-center transition-all bg-gray-800 text-gray-400 hover:text-white" data-slot="2" onclick="switchSlot(2)">2 <ion-icon name="lock-closed" class="text-[8px]"></ion-icon></button>
+                            <button class="slot-btn w-8 h-8 rounded-lg font-900 text-xs flex items-center justify-center transition-all bg-gray-800 text-gray-400 hover:text-white" data-slot="3" onclick="switchSlot(3)">3 <ion-icon name="lock-closed" class="text-[8px]"></ion-icon></button>
+                            <button class="slot-btn w-8 h-8 rounded-lg font-900 text-xs flex items-center justify-center transition-all bg-gray-800 text-gray-400 hover:text-white" data-slot="4" onclick="switchSlot(4)">4 <ion-icon name="lock-closed" class="text-[8px]"></ion-icon></button>
+                            <button class="slot-btn w-8 h-8 rounded-lg font-900 text-xs flex items-center justify-center transition-all bg-gray-800 text-gray-400 hover:text-white" data-slot="5" onclick="switchSlot(5)">5 <ion-icon name="lock-closed" class="text-[8px]"></ion-icon></button>
+                        </div>
+                    </div>
+                    <div class="w-px h-10 bg-gray-800"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-xs font-600 text-gray-500 uppercase tracking-widest">Media</div>
+                        <div class="text-3xl font-900 text-white" id="equipo-media">-</div>
+                    </div>
+                    <div class="w-px h-10 bg-gray-800"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-xs font-600 text-gray-500 uppercase tracking-widest">Química</div>
+                        <div class="text-3xl font-900 text-[#10B981]" id="equipo-quimica">-</div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-center">
+                    <select class="bg-[#1a1a2e] border border-gray-700 text-white px-4 py-2 rounded-xl text-sm font-600 outline-none w-32 cursor-pointer hover:border-[#10B981] transition-colors" onchange="cambiarFormacion(this.value)">
+                        <option value="4-3-3">4-3-3</option>
+                        <option value="4-4-2">4-4-2</option>
+                        <option value="3-5-2">3-5-2</option>
+                    </select>
+                    <button id="btn-guardar" class="bg-gradient-premium text-white px-6 py-2.5 rounded-xl font-900 shadow-[0_4px_15px_rgba(16,185,129,0.3)] hover:scale-105 transition-all text-sm flex items-center gap-2" onclick="guardarEquipo()">
+                        <ion-icon name="save-outline" class="text-lg"></ion-icon> Guardar Equipo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Field Render (Interactive) -->
+            <div class="relative w-[340px] md:w-[600px] h-[550px] md:h-[800px] bg-[#1a472a] rounded shadow-[0_0_50px_rgba(26,71,42,0.8)] border-[3px] md:border-4 border-white overflow-hidden mt-4 md:mt-0 z-10 shrink-0 select-none">
+                <!-- Grass Pattern -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 50px, #0f2c1a 50px, #0f2c1a 100px); background-size: 100% 100px;"></div>
+                
+                <!-- Field Lines -->
+                <div class="absolute top-[50%] left-0 w-full h-[2px] bg-white/50 pointer-events-none"></div>
+                <div class="absolute top-[50%] left-[50%] w-[80px] md:w-[120px] h-[80px] md:h-[120px] rounded-full border-[2px] bg-transparent border-white/50 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute top-0 left-[50%] w-[120px] md:w-[200px] h-[60px] md:h-[100px] border-b-[2px] border-l-[2px] border-r-[2px] border-white/50 transform -translate-x-1/2 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-[50%] w-[120px] md:w-[200px] h-[60px] md:h-[100px] border-t-[2px] border-l-[2px] border-r-[2px] border-white/50 transform -translate-x-1/2 pointer-events-none"></div>
+                <div class="absolute top-0 left-[50%] w-[40px] md:w-[80px] h-[20px] md:h-[30px] border-b-[2px] border-l-[2px] border-r-[2px] border-white/50 transform -translate-x-1/2 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-[50%] w-[40px] md:w-[80px] h-[20px] md:h-[30px] border-t-[2px] border-l-[2px] border-r-[2px] border-white/50 transform -translate-x-1/2 pointer-events-none"></div>
+                
+                <svg id="chem-lines" class="absolute inset-0 w-full h-full pointer-events-none z-10 filter drop-shadow-[0_0_5px_rgba(0,0,0,0.8)]"></svg>
+                <div id="campo-futbol" class="absolute inset-0 pt-4 pb-4 z-20"></div>
+            </div>
+            
+            <!-- Mobile Stats (Bottom floating below field, above nav) -->
+            <div class="md:hidden flex justify-around w-[90%] bg-[#11111a]/95 border border-gray-800 rounded-2xl p-3 mt-6 mb-2">
+                <div class="text-center">
+                    <div class="text-[10px] text-gray-500 font-900 tracking-wider">MEDIA</div>
+                    <div class="font-900 text-lg" id="mob-media">-</div>
+                </div>
+                <div class="w-px h-8 bg-gray-800"></div>
+                <div class="text-center">
+                    <div class="text-[10px] text-gray-500 font-900 tracking-wider">QUÍMICA</div>
+                    <div class="font-900 text-lg text-[#10B981]" id="mob-quimica">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Collection Drawer on Mobile) -->
+        <div id="equipo-right-sidebar" class="squad-drawer lg:static lg:bottom-auto lg:w-96 lg:h-full lg:bg-[#11111a] lg:border-l lg:border-t-0 border-gray-800 flex flex-col shrink-0 z-50">
+            <div class="drawer-handle lg:hidden"></div>
+            <div class="p-3 border-b border-gray-800 bg-[#1a1a2e] flex items-center justify-between">
+                <div>
+                    <h3 class="font-900 text-sm text-gray-300">Colección</h3>
+                    <p class="text-[10px] text-gray-500 mt-1">Pulsa o arrastra al campo</p>
+                </div>
+                <button class="lg:hidden p-2 text-gray-400" onclick="toggleDrawer()">
+                    <ion-icon name="close-outline" class="text-xl"></ion-icon>
+                </button>
+            </div>
+            
+            <div class="p-3 bg-[#0a0a10] flex gap-2">
+                <input type="text" id="filtro-jugadores" placeholder="Buscar jugador..." class="flex-1 bg-[#1a1a2e] border border-gray-700 text-white px-3 py-2 rounded-lg text-sm focus:border-[#3B82F6] outline-none">
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-3" id="sidebar-coleccion" style="scrollbar-width: thin; background-image: radial-gradient(circle at center, #11111a 0%, #060612 100%);">
+                <!-- Cards render here via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Nav (High Fidelity) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#11111a]/95 backdrop-blur-md border-t border-gray-800 flex justify-around items-center p-2 pb-safe z-30">
+        <a href="dashboard.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="dashboard">
+            <ion-icon name="home" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Inicio</span>
+        </a>
+        <a href="coleccion.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="coleccion">
+            <ion-icon name="albums" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Álbum</span>
+        </a>
+        <a href="sobres.html" class="btn-mobile-fab" data-page="sobres">
+            <ion-icon name="cube" class="text-3xl"></ion-icon>
+        </a>
+        <a href="mercado.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="mercado">
+            <ion-icon name="cart" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Mercado</span>
+        </a>
+        <a href="liga.html" class="nav-mobile-item flex flex-col items-center p-2 text-gray-500 transition-all" data-page="liga">
+            <ion-icon name="trophy" class="text-2xl"></ion-icon>
+            <span class="text-[10px] font-900 mt-1 uppercase tracking-tighter">Liga</span>
+        </a>
+    </nav>
+
+    <script src="js/api.js?v=4.2"></script>
+    <script src="js/auth.js?v=4.2"></script>
+    <script src="js/toast.js?v=4.2"></script>
+    <script src="js/cartas.js?v=4.2"></script>
+    <script src="js/equipo.js?v=4.2"></script>
+    <script>
+        // Highlighting active page
+        document.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-item')) {
+                    el.classList.add('bg-[#1a1a2e]', 'text-[#3B82F6]', 'shadow-[inset_2px_0_0_#3B82F6]');
+                    el.classList.remove('text-gray-400', 'hover:bg-white/5');
+                } else {
+                    el.classList.add('text-[#10B981]');
+                    el.classList.remove('text-gray-400');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initEquipo();
+            
+            // Sync mobile stats with desktop stats (from js updates)
+            setInterval(() => {
+                if(document.getElementById('mob-media') && document.getElementById('equipo-media')){
+                    document.getElementById('mob-media').textContent = document.getElementById('equipo-media').textContent;
+                    document.getElementById('mob-quimica').textContent = document.getElementById('equipo-quimica').textContent;
+                }
+            }, 1000);
+
+            // Active Page Highlighting
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            const page = path.replace('.html', '');
+            document.querySelectorAll(`[data-page="${page}"]`).forEach(el => {
+                if(el.classList.contains('nav-mobile-item')) {
+                    el.classList.add('active');
+                    el.classList.add('text-[#10B981]');
+                }
+            });
+        });
+
+        function toggleDrawer() {
+            document.getElementById('equipo-right-sidebar').classList.toggle('active');
+        }
+    </script>
+    <script src="js/premium-effects.js"></script>
+    <script src="js/pwa.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado'))
+        .catch(err => console.log('SW error:', err));
+    }
+    </script>
+    <script src="js/global.js?v=4"></script>
+</body>
+</html>

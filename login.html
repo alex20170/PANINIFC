@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PaniniFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#060612',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white min-h-screen flex items-center justify-center relative overflow-hidden font-inter">
+    <!-- Background Decor -->
+    <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#10B981] rounded-full blur-[150px] opacity-20"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#8B5CF6] rounded-full blur-[150px] opacity-20"></div>
+
+    <div class="z-10 bg-[#11111a] p-8 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.8)] border border-gray-800 w-full max-w-md transform transition-all hover:scale-[1.01]">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-900 text-gradient mb-2">PaniniFC</h1>
+            <p class="text-gray-400 font-600">Bienvenido de nuevo al mejor juego de cartas</p>
+        </div>
+
+        <form id="login-form" class="space-y-6">
+            <div id="error-message" class="hidden bg-red-500/10 border border-red-500 text-red-500 text-sm p-3 rounded-lg text-center font-600"></div>
+            
+            <div>
+                <label class="block text-sm font-600 mb-2 text-gray-300">Usuario o Email</label>
+                <input type="text" name="username" required 
+                       class="w-full bg-[#1a1a2e] border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#3B82F6] transition-colors"
+                       placeholder="Tu nombre de usuario">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-600 mb-2 text-gray-300">Contraseña</label>
+                <input type="password" name="password" required 
+                       class="w-full bg-[#1a1a2e] border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#3B82F6] transition-colors"
+                       placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-premium text-white font-900 py-3 rounded-lg shadow-[0_4px_15px_rgba(59,130,246,0.4)] hover:shadow-[0_4px_25px_rgba(59,130,246,0.6)] transition-all">
+                JUGAR AHORA
+            </button>
+        </form>
+
+        <p class="text-center mt-6 text-gray-400 text-sm">
+            ¿No tienes cuenta? <a href="register.html" class="text-[#3B82F6] font-600 hover:text-white transition-colors">Regístrate gratis</a>
+        </p>
+    </div>
+
+    <script src="js/auth.js?v=4.2"></script>
+    <script src="js/pwa.js?v=4.2"></script>
+
+    <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado'))
+        .catch(err => console.log('SW error:', err));
+    }
+    </script>
+    <script src="js/global.js?v=4"></script>
+</body>
+</html>

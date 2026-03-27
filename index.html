@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaniniFC - El Mejor Juego de Cartas de Fútbol</title>
+    <meta name="description" content="PaniniFC - Juego gratuito de cartas de fútbol. Colecciona jugadores, monta tu equipo y compite en liga.">
+    <meta property="og:title" content="PaniniFC">
+    <meta property="og:image" content="/img/og-image.jpg">
+    <meta property="og:description" content="Colecciona a tus ídolos y compite en la mejor comunidad de fútbol.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css?v=10">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#060612',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PaniniFC">
+    <link rel="apple-touch-icon" href="img/icons/icon-192.png">
+</head>
+<body class="bg-dark text-white font-inter overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto relative z-20">
+        <div class="text-3xl font-900 text-gradient tracking-tighter">PaniniFC</div>
+        <div class="flex gap-4 items-center">
+            <a href="login.html" class="px-6 py-2 rounded-lg font-600 hover:bg-white/5 transition-colors">Entrar</a>
+            <a href="register.html" class="px-6 py-2 rounded-lg bg-gradient-premium font-900 hover:scale-105 transition-transform shadow-[0_0_15px_rgba(59,130,246,0.5)]">Jugar Gratis</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="w-full max-w-7xl mx-auto px-8 py-20 flex flex-col items-center text-center relative z-10">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] from-[#8B5CF6]/20 to-[#10B981]/20 bg-gradient-to-br blur-[120px] -z-10 rounded-full"></div>
+        
+        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span class="text-sm font-600 text-gray-300">Más de <span id="online-users" class="text-white font-900">1,245</span> jugadores online ahora</span>
+        </div>
+
+        <h1 class="text-5xl md:text-8xl font-900 mb-6 leading-tight tracking-tighter">
+            Construye Tu <br>
+            <span class="text-gradient">Equipo Soñado</span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-3xl font-600">
+            Colecciona cartas exclusivas, abre sobres épicos, comercia en el mercado y compite en ligas semanales contra jugadores de todo el mundo. Totalmente gratis desde tu navegador.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 mb-20">
+            <a href="register.html" class="px-10 py-4 rounded-xl bg-gradient-premium font-900 text-xl hover:scale-105 transition-transform shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+                Empezar Aventura
+            </a>
+            <a href="login.html" class="px-10 py-4 rounded-xl bg-white/5 border border-white/10 font-600 text-xl hover:bg-white/10 transition-colors">
+                Ya tengo equipo
+            </a>
+        </div>
+
+        <!-- Muestra de cartas -->
+        <div class="relative w-full max-w-4xl mx-auto h-[400px] flex justify-center items-center">
+            
+            <div class="absolute carta-jugador rareza-plata hover:z-30 transform -rotate-12 -translate-x-48" style="animation: float 6s ease-in-out infinite;">
+                <div class="carta-contenido">
+                    <div class="carta-top">
+                        <div class="carta-overall">77</div>
+                        <div class="carta-escudo-flag">
+                            <span class="carta-flag">🇧🇷</span>
+                            <img src="https://media.api-sports.io/football/teams/541.png" class="carta-escudo" alt="RMA">
+                        </div>
+                    </div>
+                    <img src="https://media.api-sports.io/football/players/280036.png" class="carta-imagen mt-2" alt="Endrick" onerror="this.src='https://ui-avatars.com/api/?name=Endrick&background=random&color=fff'">
+                    <div class="carta-nombre">Endrick</div>
+                    <div class="carta-stats">
+                        <div class="stat-row"><span>PAC</span><span class="stat-val">86</span></div>
+                        <div class="stat-row"><span>DRI</span><span class="stat-val">80</span></div>
+                        <div class="stat-row"><span>SHO</span><span class="stat-val">78</span></div>
+                        <div class="stat-row"><span>DEF</span><span class="stat-val">25</span></div>
+                        <div class="stat-row"><span>PAS</span><span class="stat-val">65</span></div>
+                        <div class="stat-row"><span>PHY</span><span class="stat-val">65</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute carta-jugador rareza-icono hover:z-30 transform z-20 scale-110" style="animation: float 7s ease-in-out infinite alternate;">
+                <div class="carta-contenido">
+                    <div class="carta-top">
+                        <div class="carta-overall">98</div>
+                        <div class="carta-escudo-flag">
+                            <span class="carta-flag">🇧🇷</span>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Pel%C3%A9_1966.jpg/440px-Pel%C3%A9_1966.jpg" class="carta-escudo rounded-full border border-white/20" alt="Icon" onerror="this.src='https://ui-avatars.com/api/?name=P&background=random&color=fff'">
+                        </div>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Pel%C3%A9_1966.jpg/440px-Pel%C3%A9_1966.jpg" class="carta-imagen mt-2" alt="Pelé">
+                    <div class="carta-nombre">Pelé</div>
+                    <div class="carta-stats">
+                        <div class="stat-row"><span>PAC</span><span class="stat-val">95</span></div>
+                        <div class="stat-row"><span>DRI</span><span class="stat-val">96</span></div>
+                        <div class="stat-row"><span>SHO</span><span class="stat-val">96</span></div>
+                        <div class="stat-row"><span>DEF</span><span class="stat-val">60</span></div>
+                        <div class="stat-row"><span>PAS</span><span class="stat-val">93</span></div>
+                        <div class="stat-row"><span>PHY</span><span class="stat-val">76</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute carta-jugador rareza-oro hover:z-30 transform rotate-12 translate-x-48" style="animation: float 5s ease-in-out infinite;">
+                <div class="carta-contenido">
+                    <div class="carta-top">
+                        <div class="carta-overall">89</div>
+                        <div class="carta-escudo-flag">
+                            <span class="carta-flag">🇧🇷</span>
+                            <img src="https://media.api-sports.io/football/teams/541.png" class="carta-escudo" alt="RMA">
+                        </div>
+                    </div>
+                    <img src="https://media.api-sports.io/football/players/738.png" class="carta-imagen mt-2" alt="Vinicius" onerror="this.src='https://ui-avatars.com/api/?name=Vinicius&background=random&color=fff'">
+                    <div class="carta-nombre">Vinícius Jr</div>
+                    <div class="carta-stats">
+                        <div class="stat-row"><span>PAC</span><span class="stat-val">95</span></div>
+                        <div class="stat-row"><span>DRI</span><span class="stat-val">90</span></div>
+                        <div class="stat-row"><span>SHO</span><span class="stat-val">84</span></div>
+                        <div class="stat-row"><span>DEF</span><span class="stat-val">29</span></div>
+                        <div class="stat-row"><span>PAS</span><span class="stat-val">81</span></div>
+                        <div class="stat-row"><span>PHY</span><span class="stat-val">68</span></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <style>
+        @keyframes float {
+            0% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) translateY(0px); }
+            50% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) translateY(-20px); }
+            100% { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) translateY(0px); }
+        }
+    </style>
+
+    <script src="js/cartas.js?v=6.0"></script>
+    <script src="js/auth.js?v=6.0"></script>
+    <script src="js/pwa.js?v=6.0"></script>
+    <script>
+        // Online users counter simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById('online-users');
+            if(el) {
+                let count = 1245;
+                setInterval(() => {
+                    count += Math.floor(Math.random() * 5) - 2;
+                    el.textContent = count.toLocaleString();
+                }, 3000);
+            }
+        });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado'))
+        .catch(err => console.log('SW error:', err));
+    }
+    </script>
+    <script src="js/global.js?v=10" defer></script>
+    <script src="js/ads.js?v=6.0"></script>
+</body>
+</html>
